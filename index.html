@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="author" content="Tyler">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contacts</title>
+    <!-- <link href="css/style.css" rel="stylesheet" type="text/css"> -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        table {
+            margin: 0 auto;
+            border-collapse: collapse;
+            width: 50%;
+            background-color: white;
+        }
+
+        th, td {
+            border: 1px solid #333;
+            padding: 10px;
+        }
+
+        th {
+            background-color: #333;
+            color: white;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #ddd;
+        }
+
+        #results {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+    
+  </head>
+
+  <body>
+    <h1>Contacts</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Slot #</th>
+                <th>Name</th>
+            </tr>
+        </thead>
+
+        <tbody id="contactsTable">
+        </tbody>
+    </table>
+
+    <button id="searchButton">Search Contacts</button>
+
+    <div>
+        <p id="results"></p>
+        <script>
+            // Stores the initial array, html elements, and cont variable for the button
+            const contacts = ["Arnold", "Sly", "Dwayne", "Vin", "JCVD", "Steven"];
+            const tableBody = document.getElementById("contactsTable");
+            const searchButton = document.getElementById("searchButton")
+            let cont = "yes";
+
+            // Creates the table by looping through the contacts array
+            for (let i = 0; i < contacts.length; i++) {
+                tableBody.innerHTML += `<tr><td>${i}</td><td>${contacts[i]}</td></tr>`
+            }
+
+            // Runs when the button is pressed
+            // Checks for the contact at that index in the array and if it exist prints the name
+            // Continues to prompt the user if they choose to continue
+            searchButton.addEventListener("click", () =>{
+            do {
+                let slotNumber = Number(prompt("Enter a slot number: "));
+                if (slotNumber >= 0 && slotNumber < contacts.length) {
+                    alert(`You selected ${contacts[slotNumber]}`);
+                }
+                else {
+                    alert("No name found at the entered slot number");
+                }
+                cont = prompt("Do you want to continue searching for names? (yes/no)").toLowerCase();
+            } while (cont === "yes");
+        });
+
+        </script>
+    </div>
+
+
+
+  </body>
+</html>
